@@ -1,0 +1,7 @@
+[
+  {
+    "directory": "${WS}",
+    "file": "${WS}/main.cpp",
+    "arguments": ["${WS}/missing-cc", "@absent.rsp", "@CMakeFiles/main.dir/main.cpp.o.modmap", "-DKEPT=0", "-c", "main.cpp"]
+  }
+]

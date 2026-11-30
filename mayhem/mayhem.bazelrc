@@ -1,0 +1,2 @@
+# Version stamping without node (bazel/workspace_status.mjs): the same two stable keys.
+common --workspace_status_command=mayhem/workspace_status.sh

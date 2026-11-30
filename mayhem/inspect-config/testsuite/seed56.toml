@@ -1,0 +1,5 @@
+[diagnostics]
+clang_tdy = true
+
+[[rules]]
+background_index = false

@@ -1,0 +1,7 @@
+[
+  {
+    "directory": ".",
+    "file": "../main.cpp",
+    "arguments": ["missing-cc", "-Iinclude", "-c", "../main.cpp"]
+  }
+]

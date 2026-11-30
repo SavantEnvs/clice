@@ -1,0 +1,5 @@
+cache_dir = "${workspace}/.clice"
+poll_seconds = 0
+
+[[rules]]
+background_index = false

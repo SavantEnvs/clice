@@ -1,0 +1,18 @@
+project: savantenvs/clice
+target: inspect-document-symbols
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/inspect-document-symbols/testsuite
+cmds:
+  # query_toolchain=false: clice reads the command with its own clang driver instead of spawning
+  # the system clang++ per input to ask for its defaults (with that child process, Mayhem's initial
+  # coverage collection processed 0 seeds and the run failed).
+  # @@ is Mayhem's absolute, extensionless input path (a relative `filepath:` never reached clice:
+  # "no such file or directory: /mayhem/input.cpp"), so default_command forces `-x c++` for it.
+  - cmd: /mayhem/out/clice/bin/clice inspect document-symbols @@ --config-overlay '{"rules":[{"patterns":["**"],"query_toolchain":false,"default_command":"clang++ -x c++ -std=c++20"}]}'
+    # afl: true: build.sh links AFL++'s runtime into clice over trace-pc-guard SanCov, so Mayhem
+    # fuzzes it through the AFL forkserver with edges from the instrumentation.
+    afl: true
+    # timeout 90 dates from the black-box build, when Mayhem traced every first-hit block of the
+    # clang parse and reported "Your target did not terminate" at timeout 10 (a seed takes 0.1 s).
+    timeout: 90

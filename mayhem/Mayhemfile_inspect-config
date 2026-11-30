@@ -1,0 +1,12 @@
+project: savantenvs/clice
+target: inspect-config
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/inspect-config/testsuite
+cmds:
+  - cmd: /mayhem/out/clice/bin/clice inspect config --workspace .
+    # afl: true: build.sh links AFL++'s runtime into clice over trace-pc-guard SanCov, so Mayhem
+    # fuzzes it through the AFL forkserver with edges from the instrumentation.
+    afl: true
+    filepath: clice.toml
+    timeout: 10

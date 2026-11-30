@@ -1,0 +1,3 @@
+[[rules]]
+patterns = ["test/**"]
+background_index = false
